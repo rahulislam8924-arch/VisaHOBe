@@ -3,7 +3,6 @@ import React, { useEffect, useState } from 'react';
 export interface CardItem {
   id: string;
   cardholderName: string;
-  cardNumber: string;
   network: 'Visa' | 'Mastercard' | 'Amex' | 'Discover';
   lastFour: string;
   expMonth: string;
@@ -12,6 +11,34 @@ export interface CardItem {
   isDefault: boolean;
   bgGradient: string;
 }
+
+/**
+ * Demo cards only. This portal runs on sample data and never collects a full
+ * card number or security code (CVC) — only the brand, last four digits and
+ * expiry shown below are kept.
+ */
+const DEMO_CARD_OPTIONS = [
+  {
+    id: 'visa',
+    network: 'Visa',
+    lastFour: '4242',
+    gradient: 'from-blue-800 via-indigo-900 to-slate-900',
+  },
+  {
+    id: 'mastercard',
+    network: 'Mastercard',
+    lastFour: '8812',
+    gradient: 'from-orange-700 via-rose-800 to-amber-900',
+  },
+  {
+    id: 'amex',
+    network: 'Amex',
+    lastFour: '1008',
+    gradient: 'from-slate-700 to-neutral-900',
+  },
+] as const;
+
+type DemoCardId = (typeof DEMO_CARD_OPTIONS)[number]['id'];
 
 interface AddCardModalProps {
   isOpen: boolean;
@@ -24,9 +51,8 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
   onClose,
   onAddCard,
 }) => {
-  const [cardNumber, setCardNumber] = useState('');
+  const [demoCardId, setDemoCardId] = useState<DemoCardId>('visa');
   const [expDate, setExpDate] = useState('');
-  const [cvc, setCvc] = useState('');
   const [name, setName] = useState('');
   const [billingZip, setBillingZip] = useState('');
   const [nickname, setNickname] = useState('');
@@ -36,9 +62,8 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
   // Start from a clean form every time the dialog is opened
   useEffect(() => {
     if (!isOpen) return;
-    setCardNumber('');
+    setDemoCardId('visa');
     setExpDate('');
-    setCvc('');
     setName('');
     setBillingZip('');
     setNickname('');
@@ -47,12 +72,6 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
   }, [isOpen]);
 
   if (!isOpen) return null;
-
-  const handleCardNumberChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const raw = e.target.value.replace(/\D/g, '').slice(0, 16);
-    const formatted = raw.replace(/(\d{4})(?=\d)/g, '$1 ');
-    setCardNumber(formatted);
-  };
 
   const handleExpChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     let raw = e.target.value.replace(/\D/g, '').slice(0, 4);
@@ -64,12 +83,7 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const cleanNumber = cardNumber.replace(/\s/g, '');
 
-    if (cleanNumber.length < 15) {
-      setError('Please enter a valid card number');
-      return;
-    }
     if (!expDate.includes('/') || expDate.length < 5) {
       setError('Please enter a valid expiration date (MM/YY)');
       return;
@@ -82,11 +96,7 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
     }
     const expiry = new Date(2000 + Number(expYearRaw), monthNumber, 0, 23, 59, 59);
     if (expiry.getTime() < Date.now()) {
-      setError('This card has expired — please use a valid card');
-      return;
-    }
-    if (cvc.length < 3) {
-      setError('Please enter a valid security code (CVC)');
+      setError('This card has expired — please use a valid expiry');
       return;
     }
     if (!name.trim()) {
@@ -94,34 +104,19 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
       return;
     }
 
-    const month = expMonthRaw;
-    const year = expYearRaw;
-
-    // Detect network
-    let network: 'Visa' | 'Mastercard' | 'Amex' | 'Discover' = 'Visa';
-    if (cleanNumber.startsWith('4')) network = 'Visa';
-    else if (cleanNumber.startsWith('5')) network = 'Mastercard';
-    else if (cleanNumber.startsWith('3')) network = 'Amex';
-    else if (cleanNumber.startsWith('6')) network = 'Discover';
-
-    const lastFour = cleanNumber.slice(-4);
+    const preset =
+      DEMO_CARD_OPTIONS.find((option) => option.id === demoCardId) ?? DEMO_CARD_OPTIONS[0];
 
     const newCard: CardItem = {
       id: `card-${Date.now()}`,
       cardholderName: name.trim(),
-      cardNumber: cleanNumber,
-      network,
-      lastFour,
-      expMonth: month,
-      expYear: year,
-      nickname: nickname.trim() || `${network} •••• ${lastFour}`,
+      network: preset.network,
+      lastFour: preset.lastFour,
+      expMonth: expMonthRaw,
+      expYear: expYearRaw,
+      nickname: nickname.trim() || `${preset.network} •••• ${preset.lastFour}`,
       isDefault,
-      bgGradient:
-        network === 'Amex'
-          ? 'from-slate-700 to-neutral-900'
-          : network === 'Mastercard'
-          ? 'from-orange-700 via-rose-800 to-amber-900'
-          : 'from-blue-800 via-indigo-900 to-slate-900',
+      bgGradient: preset.gradient,
     };
 
     onAddCard(newCard);
@@ -155,9 +150,9 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
             <span className="material-icons text-xl">credit_card</span>
           </div>
           <div>
-            <h3 className="text-xl font-bold text-neutral-900">Add a consular payment method</h3>
+            <h3 className="text-xl font-bold text-neutral-900">Add a payment method (demo)</h3>
             <p className="text-xs text-neutral-500">
-              Card info is encrypted and tokenized for official consular fee processing.
+              Pick a demo card below. No card number or security code is collected.
             </p>
           </div>
         </div>
@@ -169,53 +164,49 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
+          <fieldset>
+            <legend className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-1.5">
+              Demo card
+            </legend>
+            <div className="grid grid-cols-3 gap-2">
+              {DEMO_CARD_OPTIONS.map((option) => (
+                <label
+                  key={option.id}
+                  className={`cursor-pointer rounded-xl border p-3 text-center transition-colors focus-within:ring-2 focus-within:ring-blue-500 ${
+                    demoCardId === option.id
+                      ? 'border-blue-600 bg-blue-50'
+                      : 'border-neutral-300 hover:border-neutral-400'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="demo-card"
+                    value={option.id}
+                    checked={demoCardId === option.id}
+                    onChange={() => setDemoCardId(option.id)}
+                    className="sr-only"
+                  />
+                  <span className="block text-xs font-bold text-neutral-900">{option.network}</span>
+                  <span className="block text-[11px] font-mono text-neutral-500">
+                    •••• {option.lastFour}
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
           <div>
             <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-1.5">
-              Card number
+              Expiration (MM/YY)
             </label>
-            <div className="relative">
-              <input
-                type="text"
-                value={cardNumber}
-                onChange={handleCardNumberChange}
-                placeholder="1234 5678 9012 3456"
-                className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm tracking-wider"
-                required
-              />
-              <div className="absolute right-3 top-2.5 flex items-center gap-1.5 text-xs text-neutral-400">
-                <span className="material-icons text-base">lock</span>
-              </div>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-1.5">
-                Expiration (MM/YY)
-              </label>
-              <input
-                type="text"
-                value={expDate}
-                onChange={handleExpChange}
-                placeholder="MM/YY"
-                className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
-                required
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-neutral-700 uppercase tracking-wider mb-1.5">
-                Security code (CVC)
-              </label>
-              <input
-                type="password"
-                maxLength={4}
-                value={cvc}
-                onChange={(e) => setCvc(e.target.value.replace(/\D/g, ''))}
-                placeholder="CVC"
-                className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
-                required
-              />
-            </div>
+            <input
+              type="text"
+              value={expDate}
+              onChange={handleExpChange}
+              placeholder="MM/YY"
+              className="w-full px-4 py-2.5 rounded-xl border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono text-sm"
+              required
+            />
           </div>
 
           <div>
@@ -272,6 +263,11 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
               </span>
             </label>
           </div>
+
+          <p className="text-[11px] text-neutral-500 leading-relaxed">
+            Demo mode: only the card brand, last four digits and expiry are kept on this device.
+            Never enter a real card number or CVC anywhere in this portal.
+          </p>
 
           <div className="pt-4 flex items-center justify-end gap-3 border-t border-neutral-100">
             <button

@@ -102,7 +102,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onOpenConsultation, onOpen
             { step: '01', title: 'Initial Inquiry & Scope Check', desc: 'We verify your destination, passport nationality, and confirm whether VisaHOBe can lawfully assist with your category.' },
             { step: '02', title: 'Preliminary Assessment', desc: 'Objective evaluation of your travel history, financial ties, and purpose of visit without false promises.' },
             { step: '03', title: 'Official Checklist Review', desc: 'Generation of a personalized document checklist mapped directly to the embassy’s latest published circular.' },
-            { step: '04', title: 'Secure Document Intake', desc: 'Passports, employment papers, and tax certificates are received through our encrypted Client Portal repository.' },
+            { step: '04', title: 'Secure Document Intake', desc: 'Passports, employment papers, and tax certificates are received directly by your assigned case officer.' },
             { step: '05', title: 'Administrative Form Filling', desc: 'Meticulous data entry on official forms (DS-160, Schengen, UKVI) strictly using client-verified records.' },
             { step: '06', title: 'Applicant Audit & Declaration', desc: 'You inspect and approve every single typed field before any official submission takes place.' },
             { step: '07', title: 'Submission Protocol', desc: 'Direct submission by the applicant or authorized VFS/mission channel in accordance with jurisdictional rules.' },

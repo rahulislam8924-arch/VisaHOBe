@@ -248,7 +248,7 @@ export const WalletSimulatorModal: React.FC<WalletSimulatorModalProps> = ({ isOp
         <div className="p-4 bg-white border-t border-gray-100 flex items-center justify-between text-xs text-neutral-500">
           <div className="flex items-center gap-1.5">
             <span className="material-icons text-sm text-blue-600">security</span>
-            <span>Protected by 256-bit encryption • ICAO Doc 9303 Compliant</span>
+            <span>Demo preview • sample travel documents</span>
           </div>
           <button
             onClick={onClose}

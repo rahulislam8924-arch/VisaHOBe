@@ -12,7 +12,6 @@ export const INITIAL_CARDS: CardItem[] = [
   {
     id: 'card-visa-infinite',
     cardholderName: 'ALEXANDER MORGAN',
-    cardNumber: '4242424242424242',
     network: 'Visa',
     lastFour: '4242',
     expMonth: '11',
@@ -24,7 +23,6 @@ export const INITIAL_CARDS: CardItem[] = [
   {
     id: 'card-amex',
     cardholderName: 'ALEXANDER MORGAN',
-    cardNumber: '378282246311008',
     network: 'Amex',
     lastFour: '1008',
     expMonth: '08',
@@ -36,7 +34,6 @@ export const INITIAL_CARDS: CardItem[] = [
   {
     id: 'card-capone',
     cardholderName: 'ALEXANDER MORGAN',
-    cardNumber: '5500000000008812',
     network: 'Mastercard',
     lastFour: '8812',
     expMonth: '04',

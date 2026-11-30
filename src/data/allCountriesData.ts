@@ -393,8 +393,10 @@ export function generate29PointCountryReport(country: ComprehensiveCountryData):
       'Detailed Cover Letter outlining purpose of visit and commitment to return to Bangladesh',
     ],
 
-    // 25. Latest Update Date
-    latestUpdateDate: `Verified: ${new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' })} Consular Rules`,
+    // 25. Guidance Label
+    // This report is generated from one shared template, so it is never a per-country
+    // verification. Never stamp it with a "verified" date.
+    latestUpdateDate: 'General guidance — confirm current rules with the official embassy',
 
     // 26. Apply Now CTA: Handled in UI
     // 27. Book Consultation CTA: Handled in UI
@@ -420,6 +422,6 @@ export function generate29PointCountryReport(country: ComprehensiveCountryData):
     ],
 
     // 29. Disclaimer
-    disclaimer: `VisaHOBe is an independent administrative visa support agency. We are not an embassy, consulate, or government department. All visa approvals, processing times, and entry clearances remain under the exclusive jurisdiction of the ${country.name} government.`,
+    disclaimer: `VisaHOBe is an independent administrative visa support agency. We are not an embassy, consulate, or government department. All visa approvals, processing times, and entry clearances remain under the exclusive jurisdiction of the ${country.name} government. The requirements summarised in this guide are general guidance compiled from publicly available embassy information — they are not a verified, country-specific legal opinion. Always confirm fees, forms, and timelines with the official embassy or visa application centre before submitting.`,
   };
 }

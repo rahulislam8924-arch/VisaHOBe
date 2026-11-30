@@ -275,7 +275,7 @@ export const CountriesPage: React.FC<CountriesPageProps> = ({
                       </span>
                     </div>
                     <p className="text-xs text-blue-100 font-medium mt-1">
-                      Capital: {activeCountry.capital} • Currency: {activeCountry.currency} • {activeReport.latestUpdateDate}
+                      Capital: {activeCountry.capital} • Currency: {activeCountry.currency}
                     </p>
                   </div>
                 </div>
@@ -285,7 +285,7 @@ export const CountriesPage: React.FC<CountriesPageProps> = ({
                     type="button"
                     onClick={() => window.print()}
                     className="p-2 text-white/80 hover:text-white hover:bg-white/10 rounded-full cursor-pointer hidden sm:block transition-colors"
-                    title="Print official report"
+                    title="Print this guide"
                   >
                     <span className="material-icons text-xl">print</span>
                   </button>

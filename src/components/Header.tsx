@@ -77,14 +77,14 @@ export const Header: React.FC<HeaderProps> = ({
         className="sticky top-0 z-50 bg-[#f2f0ec]/95 backdrop-blur-md border-b border-black/8 transition-all"
         aria-label="site header"
       >
-        <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-4">
+        <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
           {/* Left Brand Lock-up */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0 min-w-0">
             {/* Mobile Hamburger Drawer Toggle */}
             <button
               type="button"
               onClick={() => setIsMobileMenuOpen(true)}
-              className="lg:hidden p-2 text-neutral-700 hover:text-black hover:bg-black/5 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer"
+              className="xl:hidden p-2 text-neutral-700 hover:text-black hover:bg-black/5 rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-blue-600 cursor-pointer"
               aria-label="Open mobile navigation menu"
             >
               <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
@@ -105,16 +105,16 @@ export const Header: React.FC<HeaderProps> = ({
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-[#1a73e8] via-[#1557b0] to-[#0d47a1] text-white flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
                 <span className="material-icons text-xl sm:text-2xl">verified_user</span>
               </div>
-              <div className="flex flex-col text-left">
+              <div className="flex flex-col text-left min-w-0">
                 <div className="flex items-center gap-1.5">
-                  <span className="font-['Google_Sans',Roboto,sans-serif] text-xl sm:text-[22px] font-bold text-[#202124] tracking-tight leading-none">
+                  <span className="font-['Google_Sans',Roboto,sans-serif] text-lg sm:text-xl xl:text-[22px] font-bold text-[#202124] tracking-tight leading-none">
                     Visa<span className="text-[#1a73e8]">HOBe</span>
                   </span>
                   <span className="hidden xl:inline-block px-2 py-0.5 text-[9px] font-bold bg-[#e8f0fe] text-[#1967d2] rounded-full border border-[#c2e7ff]">
                     GLOBAL
                   </span>
                 </div>
-                <span className="text-[10px] sm:text-[11px] font-medium tracking-normal text-[#5f6368] leading-tight mt-0.5 truncate max-w-[170px] sm:max-w-none">
+                <span className="hidden md:block text-[10px] sm:text-[11px] font-medium tracking-normal text-[#5f6368] leading-tight mt-0.5 truncate max-w-[180px]">
                   Your Trusted Partner for Global Visa Support
                 </span>
               </div>
@@ -122,12 +122,12 @@ export const Header: React.FC<HeaderProps> = ({
           </div>
 
           {/* Desktop Merged Navigation Bar (Clean & uncluttered 5 main items) */}
-          <nav className="hidden lg:flex items-center gap-2 xl:gap-3 mx-auto">
+          <nav className="hidden xl:flex items-center gap-2 xl:gap-3 mx-auto">
             {/* 1. Home */}
             <button
               type="button"
               onClick={() => handleLinkClick('home')}
-              className={`text-[14px] px-3.5 py-2 rounded-full transition-all duration-150 cursor-pointer whitespace-nowrap ${
+              className={`text-[14px] px-3 py-2 rounded-full transition-all duration-150 cursor-pointer whitespace-nowrap ${
                 currentPage === 'home'
                   ? 'bg-white text-[#1a73e8] font-bold shadow-2xs border border-blue-200/80'
                   : 'text-[#444746] hover:text-[#1f1f1f] hover:bg-neutral-200/50 font-medium'
@@ -146,7 +146,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => handleLinkClick('services')}
-                className={`text-[14px] px-3.5 py-2 rounded-full transition-all duration-150 cursor-pointer whitespace-nowrap flex items-center gap-1 ${
+                className={`text-[14px] px-3 py-2 rounded-full transition-all duration-150 cursor-pointer whitespace-nowrap flex items-center gap-1 ${
                   isServicesActive
                     ? 'bg-white text-[#1a73e8] font-bold shadow-2xs border border-blue-200/80'
                     : 'text-[#444746] hover:text-[#1f1f1f] hover:bg-neutral-200/50 font-medium'
@@ -219,27 +219,27 @@ export const Header: React.FC<HeaderProps> = ({
             <button
               type="button"
               onClick={() => handleLinkClick('countries')}
-              className={`text-[14px] px-3.5 py-2 rounded-full transition-all duration-150 cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`text-[14px] px-3 py-2 rounded-full transition-all duration-150 cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 currentPage === 'countries'
                   ? 'bg-white text-[#1a73e8] font-bold shadow-2xs border border-blue-200/80'
                   : 'text-[#444746] hover:text-[#1f1f1f] hover:bg-neutral-200/50 font-medium'
               }`}
             >
               <span className="material-icons text-base text-blue-600">public</span>
-              <span>Countries (190)</span>
+              <span>Countries</span>
             </button>
 
             {/* 4. Guides & Blog */}
             <button
               type="button"
               onClick={() => handleLinkClick('blog')}
-              className={`text-[14px] px-3.5 py-2 rounded-full transition-all duration-150 cursor-pointer whitespace-nowrap ${
+              className={`text-[14px] px-3 py-2 rounded-full transition-all duration-150 cursor-pointer whitespace-nowrap ${
                 currentPage === 'blog'
                   ? 'bg-white text-[#1a73e8] font-bold shadow-2xs border border-blue-200/80'
                   : 'text-[#444746] hover:text-[#1f1f1f] hover:bg-neutral-200/50 font-medium'
               }`}
             >
-              Guides & Research
+              Guides
             </button>
 
             {/* 5. Company & Network (Consolidated Dropdown) */}
@@ -251,7 +251,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               <button
                 type="button"
-                className={`text-[14px] px-3.5 py-2 rounded-full transition-all duration-150 cursor-pointer whitespace-nowrap flex items-center gap-1 ${
+                className={`text-[14px] px-3 py-2 rounded-full transition-all duration-150 cursor-pointer whitespace-nowrap flex items-center gap-1 ${
                   isCompanyActive
                     ? 'bg-white text-[#1a73e8] font-bold shadow-2xs border border-blue-200/80'
                     : 'text-[#444746] hover:text-[#1f1f1f] hover:bg-neutral-200/50 font-medium'
@@ -322,17 +322,17 @@ export const Header: React.FC<HeaderProps> = ({
           </nav>
 
           {/* Right Action CTA Buttons */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            {/* Client Portal Button */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Client Portal Button (phones use the drawer entry instead) */}
             <button
               type="button"
               onClick={onOpenPortal}
-              className="text-[13px] sm:text-[14px] font-semibold text-[#1a73e8] hover:bg-[#e8f0fe] border border-[#dadce0] px-4 py-2 rounded-full transition-all duration-200 active:scale-[0.98] cursor-pointer flex items-center gap-1.5 shadow-2xs"
+              className="hidden sm:flex text-[13px] sm:text-[14px] font-semibold text-[#1a73e8] hover:bg-[#e8f0fe] border border-[#dadce0] px-3 sm:px-4 py-2 rounded-full transition-all duration-200 active:scale-[0.98] cursor-pointer items-center gap-1.5 shadow-2xs"
               aria-label="Client Portal Login"
             >
               <span className="material-icons text-base">dashboard</span>
-              <span className="hidden sm:inline">Client Portal</span>
-              <span className="sm:hidden">Portal</span>
+              <span className="hidden xl:inline">Client Portal</span>
+              <span className="hidden sm:inline xl:hidden">Portal</span>
             </button>
 
             {/* Book Consultation Button */}
@@ -343,8 +343,8 @@ export const Header: React.FC<HeaderProps> = ({
               aria-label="Book a Consultation"
             >
               <span className="material-icons text-base">calendar_month</span>
-              <span className="hidden md:inline">Book Consultation</span>
-              <span className="md:hidden">Book</span>
+              <span className="hidden xl:inline">Book Consultation</span>
+              <span className="xl:hidden">Book</span>
             </button>
           </div>
         </div>

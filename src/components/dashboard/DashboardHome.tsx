@@ -261,12 +261,12 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
 
             <div className="space-y-2">
               <h4 className="font-['Google_Sans',Roboto,sans-serif] text-lg font-medium text-[#1f1f1f]">
-                Autofill visa applications in Chrome
+                Prepare visa applications with an expert
               </h4>
               <p className="text-xs sm:text-sm text-[#444746] leading-relaxed">
-                No need to keep re-typing passport and payment info across consular portals. Once
-                saved, autofill your details into DS-160, ESTA, and Schengen application forms in a
-                few clicks.
+                No need to re-type passport details across consular portals. Your case officer
+                prepares your DS-160, ESTA, and Schengen forms with you from the documents you
+                provide.
               </p>
             </div>
 
@@ -288,11 +288,11 @@ export const DashboardHome: React.FC<DashboardHomeProps> = ({
 
             <div className="space-y-2">
               <h4 className="font-['Google_Sans',Roboto,sans-serif] text-lg font-medium text-[#1f1f1f]">
-                Government-grade security for visa fees
+                You stay in control of your documents
               </h4>
               <p className="text-xs sm:text-sm text-[#444746] leading-relaxed">
-                Pay consular fees online or at authorized visa application center terminals. Your
-                sensitive passport and card details are protected with 256-bit tokenized security.
+                Share documents only with your assigned case officer. This portal never asks for
+                card numbers or security codes, and your files are never sold or shared.
               </p>
             </div>
 
