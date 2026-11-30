@@ -307,7 +307,7 @@ export const COUNTRY_GUIDES: CountryGuide[] = [
     financialGuidance: 'The embassy does not specify a mandatory minimum balance; funds should be commensurate with your planned travel itinerary and proven legal income source.',
     officialPortalUrl: 'https://ceac.state.gov/genniv/',
     officialPortalName: 'U.S. Department of State CEAC',
-    lastVerifiedDate: 'Verified: Current Official Standards',
+    lastVerifiedDate: 'General guidance — confirm with the official source',
   },
   {
     id: 'united-kingdom',
@@ -331,7 +331,7 @@ export const COUNTRY_GUIDES: CountryGuide[] = [
     financialGuidance: 'Unexplained lump-sum deposits without verifiable sources often lead to refusal. Ensure bank balances reflect consistent earnings.',
     officialPortalUrl: 'https://www.gov.uk/standard-visitor',
     officialPortalName: 'UK Visas and Immigration (GOV.UK)',
-    lastVerifiedDate: 'Verified: Current Official Standards',
+    lastVerifiedDate: 'General guidance — confirm with the official source',
   },
   {
     id: 'schengen-france',
@@ -356,7 +356,7 @@ export const COUNTRY_GUIDES: CountryGuide[] = [
     financialGuidance: 'Consulates look for daily subsistence funds (approx. €65 to €120/day) in addition to prepaid accommodation and travel.',
     officialPortalUrl: 'https://france-visas.gouv.fr/',
     officialPortalName: 'France-Visas Official Portal',
-    lastVerifiedDate: 'Verified: Current Official Standards',
+    lastVerifiedDate: 'General guidance — confirm with the official source',
   },
   {
     id: 'canada',
@@ -380,7 +380,7 @@ export const COUNTRY_GUIDES: CountryGuide[] = [
     financialGuidance: 'Provide comprehensive documentation proving financial independence and funds readily available for your stay.',
     officialPortalUrl: 'https://www.canada.ca/en/immigration-refugees-citizenship.html',
     officialPortalName: 'IRCC Canada Official Website',
-    lastVerifiedDate: 'Verified: Current Official Standards',
+    lastVerifiedDate: 'General guidance — confirm with the official source',
   },
   {
     id: 'saudi-arabia',
@@ -403,7 +403,7 @@ export const COUNTRY_GUIDES: CountryGuide[] = [
     financialGuidance: 'Tourist visas require valid international credit card and basic travel funds. Work visas require authenticated employment sponsorship.',
     officialPortalUrl: 'https://visa.visitsaudi.com/',
     officialPortalName: 'Visit Saudi Official Visa Portal',
-    lastVerifiedDate: 'Verified: Current Official Standards',
+    lastVerifiedDate: 'General guidance — confirm with the official source',
   },
   {
     id: 'united-arab-emirates',
@@ -426,7 +426,7 @@ export const COUNTRY_GUIDES: CountryGuide[] = [
     financialGuidance: 'Ensure you have sufficient travel funds for your stay in the UAE, typically assessed upon entry by immigration.',
     officialPortalUrl: 'https://smartservices.icp.gov.ae/',
     officialPortalName: 'ICP UAE Smart Services',
-    lastVerifiedDate: 'Verified: Current Official Standards',
+    lastVerifiedDate: 'General guidance — confirm with the official source',
   },
   {
     id: 'singapore',
@@ -450,7 +450,7 @@ export const COUNTRY_GUIDES: CountryGuide[] = [
     financialGuidance: 'Standard bank statements showing reasonable financial liquidity for planned duration of stay.',
     officialPortalUrl: 'https://www.ica.gov.sg/enter-transit-depart',
     officialPortalName: 'Immigration & Checkpoints Authority (ICA Singapore)',
-    lastVerifiedDate: 'Verified: Current Official Standards',
+    lastVerifiedDate: 'General guidance — confirm with the official source',
   },
   {
     id: 'japan',
@@ -474,7 +474,7 @@ export const COUNTRY_GUIDES: CountryGuide[] = [
     financialGuidance: 'A stable bank balance with clear income paper trail is critical for Japan consular clearance.',
     officialPortalUrl: 'https://www.mofa.go.jp/j_info/visit/visa/index.html',
     officialPortalName: 'Japan Ministry of Foreign Affairs (MOFA)',
-    lastVerifiedDate: 'Verified: Current Official Standards',
+    lastVerifiedDate: 'General guidance — confirm with the official source',
   },
 ];
 

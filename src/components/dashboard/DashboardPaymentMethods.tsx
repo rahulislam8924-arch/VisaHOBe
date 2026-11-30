@@ -38,8 +38,8 @@ export const DashboardPaymentMethods: React.FC<DashboardPaymentMethodsProps> = (
             Consular Payment Methods
           </h2>
           <p className="text-sm text-[#444746] leading-relaxed max-w-xl">
-            Cards saved to your VisaHOBe account are used to settle official embassy application
-            fees, DS-160 MRV charges, and biometric appointments.
+            Demo payment methods for embassy application fees, DS-160 MRV charges, and biometric
+            appointments. Sample data only — no real card details are collected.
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export const DashboardPaymentMethods: React.FC<DashboardPaymentMethodsProps> = (
                       )}
 
                       <span className="text-[11px] text-neutral-300">•</span>
-                      <span className="text-[11px] text-neutral-500">Tokenized for consular checkouts</span>
+                      <span className="text-[11px] text-neutral-500">Demo card — last 4 digits only</span>
                     </div>
                   </div>
                 </div>
@@ -146,7 +146,7 @@ export const DashboardPaymentMethods: React.FC<DashboardPaymentMethodsProps> = (
                     type="button"
                     onClick={() =>
                       alert(
-                        `Cardholder: ${card.cardholderName}\nNumber: •••• ${card.lastFour}\nExp: ${card.expMonth}/${card.expYear}\nSecurity: Verified for consular payment processing.`
+                        `Cardholder: ${card.cardholderName}\nNumber: •••• ${card.lastFour}\nExp: ${card.expMonth}/${card.expYear}\nStored: brand, last four digits and expiry only.`
                       )
                     }
                     className="px-4 py-2 text-xs font-medium text-[#444746] hover:bg-neutral-100 rounded-full transition-colors cursor-pointer"
@@ -178,9 +178,9 @@ export const DashboardPaymentMethods: React.FC<DashboardPaymentMethodsProps> = (
       {/* Info footer disclaimer */}
       <div className="p-4 rounded-2xl bg-white/70 border border-black/5 text-xs text-[#444746] leading-relaxed">
         <p>
-          Official embassy visa payments are tokenized and processed via authorized consular
-          gateways. For your security, your full card number and security code (CVV) are never
-          stored unencrypted or shared with unauthorized entities.
+          This portal is a demo and does not process real payments. Only the card brand, last four
+          digits and expiry are kept — full card numbers and security codes (CVC) are never
+          collected or stored.
         </p>
       </div>
     </div>

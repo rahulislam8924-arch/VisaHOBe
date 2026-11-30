@@ -133,11 +133,11 @@ export const FEATURE_SECTIONS: FeatureSectionData[] = [
     titlePrefix: 'M',
     titleSuffix: 're peace of mind with ethical support',
     description:
-      'Your personal, financial, and immigration records are protected by enterprise 256-bit SSL encryption. VisaHOBe adheres to strict ethical standards: no fabricated bank statements, no false bookings, and complete adherence to domestic and international data privacy regulations.',
+      'Documents you share with us stay with your assigned case officer and are never sold or shared. VisaHOBe adheres to strict ethical standards: no fabricated bank statements, no false bookings, and complete adherence to domestic and international data privacy regulations.',
     lottieUrl:
       'https://www.gstatic.com/marketing-cms/sbx/93/67/d7c9b78c4cddb7a76ff863759aa7/gwallet-security-en-us.json',
     imagePosition: 'right',
-    altText: 'Strict legal compliance, data encryption, and ethical visa assistance at VisaHOBe',
+    altText: 'Strict legal compliance and ethical visa assistance at VisaHOBe',
   },
 ];
 
@@ -145,17 +145,17 @@ export const ACCESS_SECTION_DATA = {
   heading: 'Access your visa applications, passes, and travel documents across web and mobile',
   cards: [
     {
-      title: 'Online Application Autofill',
+      title: 'Application Form Preparation',
       description:
-        'Biometric passport data, previous travel dates, and verified sponsor details securely populate when completing official DS-160, ESTA, and Schengen application forms in Google Chrome.',
+        'Our case officers prepare your DS-160, ESTA, and Schengen application forms together with you, using only the passport and sponsor details you provide — nothing is retyped or guessed.',
       image:
         'https://www.gstatic.com/marketing-cms/assets/images/b1/c7/bd300b824aa0a400eab8384e323d/buy-with-gpay-en-us.webp=n-w2560-h1436-fcrop64=1,00000000ffffffff-rw',
-      imageAlt: 'Online visa application autofill and consular fee payment with VisaHOBe',
+      imageAlt: 'Visa application form preparation with VisaHOBe',
     },
     {
       title: 'Across Global Travel Platforms',
       description:
-        'Access your approved e-Visas, interview appointment slips, and live courier tracking everywhere you are signed into your VisaHOBe account – across desktop, mobile browser, and partner apps.',
+        'Access your approved e-Visas, interview appointment slips, and application status milestones wherever you sign in to your VisaHOBe account.',
       image:
         'https://www.gstatic.com/marketing-cms/assets/images/4d/b2/18017d9840dc819d7d16b3a1dff0/card-image-1x-en-us.webp=n-w2560-h1436-fcrop64=1,00000000ffffffff-rw',
       imageAlt: 'Access VisaHOBe digital travel documents across global platforms',
@@ -198,13 +198,13 @@ export const FAQ_DATA: FAQItem[] = [
     id: 'how-does-visahobe-protect-documents',
     question: 'How does VisaHOBe safeguard my passports and financial records?',
     answer:
-      'All personal data, scanned passports, and financial records are encrypted with 256-bit SSL encryption. We never request your online banking passwords or one-time verification codes (OTPs), and we strictly prohibit fabricated documents or false declarations.',
+      'Documents and financial records you share are handled only by your assigned case officer and are never sold or shared. We never request your online banking passwords or one-time verification codes (OTPs), and we strictly prohibit fabricated documents or false declarations.',
   },
   {
     id: 'can-i-track-my-application',
     question: 'How can I track my visa application and passport delivery?',
     answer:
-      'Through the VisaHOBe Client Portal, you can track live application milestones (Consultation, Document Review, Submission, Decision Received, Passport Courier Return) with direct courier tracking links.',
+      'Through the VisaHOBe Client Portal, you can follow your application milestones (Consultation, Document Review, Submission, Decision Received, Passport Return). Courier tracking numbers are shared by your case officer once your passport is dispatched.',
   },
   {
     id: 'is-consultation-available-in-bangla',

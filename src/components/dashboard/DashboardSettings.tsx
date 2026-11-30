@@ -1,12 +1,18 @@
 import React, { useState } from 'react';
 
+const ComingSoonBadge: React.FC = () => (
+  <span className="ml-2 inline-flex items-center text-[10px] font-semibold text-amber-800 bg-amber-100 border border-amber-200 px-2 py-0.5 rounded-full align-middle">
+    Coming soon
+  </span>
+);
+
 export const DashboardSettings: React.FC = () => {
   const [statusAlerts, setStatusAlerts] = useState(true);
   const [appointmentReminders, setAppointmentReminders] = useState(true);
-  const [courierTracking, setCourierTracking] = useState(true);
-  const [consularSync, setConsularSync] = useState(true);
-  const [egateTokenization, setEgateTokenization] = useState(true);
-  const [gmailSmartFeatures, setGmailSmartFeatures] = useState(true);
+  const [courierTracking, setCourierTracking] = useState(false);
+  const [consularSync, setConsularSync] = useState(false);
+  const [egateTokenization, setEgateTokenization] = useState(false);
+  const [gmailSmartFeatures, setGmailSmartFeatures] = useState(false);
 
   return (
     <div className="space-y-6 text-left max-w-4xl animate-in fade-in duration-300">
@@ -18,6 +24,10 @@ export const DashboardSettings: React.FC = () => {
         <p className="text-sm text-[#444746] leading-relaxed max-w-2xl">
           Manage your consular email alerts, passport security, and privacy settings for VisaHOBe
           Portal. You can change your preferences at any time.
+        </p>
+        <p className="text-xs text-amber-800 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 max-w-2xl">
+          This portal preview runs on sample data. Features marked "Coming soon" are not available
+          yet.
         </p>
       </div>
 
@@ -83,18 +93,20 @@ export const DashboardSettings: React.FC = () => {
             <div className="space-y-1">
               <p className="text-sm font-medium text-[#1f1f1f]">
                 Passport courier dispatch & delivery tracking
+                <ComingSoonBadge />
               </p>
               <p className="text-xs text-[#444746] leading-relaxed">
-                Get live courier tracking updates when your stamped passport is dispatched from the
-                embassy to your mailing address
+                Planned: live courier tracking updates when your stamped passport is dispatched
+                from the embassy to your mailing address
               </p>
             </div>
-            <label className="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+            <label className="relative inline-flex items-center cursor-not-allowed opacity-50 shrink-0 mt-1">
               <input
                 type="checkbox"
                 checked={courierTracking}
                 onChange={(e) => setCourierTracking(e.target.checked)}
                 className="sr-only peer"
+                disabled
               />
               <div className="w-13 h-7 bg-[#747775]/30 peer-focus:outline-none rounded-full peer peer-checked:bg-[#0b57d0] transition-colors relative after:content-[''] after:absolute after:top-[3px] after:left-[4px] after:bg-white after:rounded-full after:h-5.5 after:w-5.5 after:transition-all peer-checked:after:translate-x-6 shadow-2xs" />
             </label>
@@ -125,18 +137,20 @@ export const DashboardSettings: React.FC = () => {
             <div className="space-y-1">
               <p className="text-sm font-medium text-[#1f1f1f]">
                 Consular application autofill synchronization
+                <ComingSoonBadge />
               </p>
               <p className="text-xs text-[#444746] leading-relaxed">
-                Seamlessly populate verified passport numbers, previous travel visas, and sponsor
-                details across official DS-160 and Schengen online forms
+                Planned: populate passport, travel history, and sponsor details across official
+                DS-160 and Schengen online forms
               </p>
             </div>
-            <label className="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+            <label className="relative inline-flex items-center cursor-not-allowed opacity-50 shrink-0 mt-1">
               <input
                 type="checkbox"
                 checked={consularSync}
                 onChange={(e) => setConsularSync(e.target.checked)}
                 className="sr-only peer"
+                disabled
               />
               <div className="w-13 h-7 bg-[#747775]/30 peer-focus:outline-none rounded-full peer peer-checked:bg-[#0b57d0] transition-colors relative after:content-[''] after:absolute after:top-[3px] after:left-[4px] after:bg-white after:rounded-full after:h-5.5 after:w-5.5 after:transition-all peer-checked:after:translate-x-6 shadow-2xs" />
             </label>
@@ -147,18 +161,20 @@ export const DashboardSettings: React.FC = () => {
             <div className="space-y-1">
               <p className="text-sm font-medium text-[#1f1f1f]">
                 Automated e-Gate smart clearance tokens
+                <ComingSoonBadge />
               </p>
               <p className="text-xs text-[#444746] leading-relaxed">
-                Generate encrypted NFC tokens for rapid border clearance at compatible
-                international airport smart gates compliant with ICAO 9303 standards
+                Planned: NFC tokens for rapid border clearance at compatible international airport
+                smart gates
               </p>
             </div>
-            <label className="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+            <label className="relative inline-flex items-center cursor-not-allowed opacity-50 shrink-0 mt-1">
               <input
                 type="checkbox"
                 checked={egateTokenization}
                 onChange={(e) => setEgateTokenization(e.target.checked)}
                 className="sr-only peer"
+                disabled
               />
               <div className="w-13 h-7 bg-[#747775]/30 peer-focus:outline-none rounded-full peer peer-checked:bg-[#0b57d0] transition-colors relative after:content-[''] after:absolute after:top-[3px] after:left-[4px] after:bg-white after:rounded-full after:h-5.5 after:w-5.5 after:transition-all peer-checked:after:translate-x-6 shadow-2xs" />
             </label>
@@ -169,18 +185,20 @@ export const DashboardSettings: React.FC = () => {
             <div className="space-y-1">
               <p className="text-sm font-medium text-[#1f1f1f]">
                 Gmail smart consular document import
+                <ComingSoonBadge />
               </p>
               <p className="text-xs text-[#444746] leading-relaxed">
-                Automatically import consular fee receipts, interview appointment letters, and
-                e-Visa issuance PDFs directly from your Gmail inbox
+                Planned: import consular fee receipts, appointment letters, and e-Visa PDFs from
+                your Gmail inbox
               </p>
             </div>
-            <label className="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+            <label className="relative inline-flex items-center cursor-not-allowed opacity-50 shrink-0 mt-1">
               <input
                 type="checkbox"
                 checked={gmailSmartFeatures}
                 onChange={(e) => setGmailSmartFeatures(e.target.checked)}
                 className="sr-only peer"
+                disabled
               />
               <div className="w-13 h-7 bg-[#747775]/30 peer-focus:outline-none rounded-full peer peer-checked:bg-[#0b57d0] transition-colors relative after:content-[''] after:absolute after:top-[3px] after:left-[4px] after:bg-white after:rounded-full after:h-5.5 after:w-5.5 after:transition-all peer-checked:after:translate-x-6 shadow-2xs" />
             </label>

@@ -120,7 +120,7 @@ export const LegalPage: React.FC = () => {
 
               <h3 className="font-bold text-[#202124] text-base">3. Document Storage & Deletion</h3>
               <p>
-                All digital uploads in our Client Portal are stored in 256-bit SSL encrypted repositories with least-privilege staff access. Upon conclusion of your service or upon written request, you have the right to request the permanent deletion of your uploaded documents from our servers.
+                Documents you share with us are accessed only by the case officer handling your application. We do not operate an online document-upload service in this portal, and we never collect card numbers or security codes. Upon conclusion of your service or upon written request, you have the right to ask us to delete the documents you shared.
               </p>
             </div>
           </div>

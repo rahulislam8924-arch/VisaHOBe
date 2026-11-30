@@ -35,7 +35,7 @@ export const Hero: React.FC<HeroProps> = ({ onBookConsultation, onOpenPortal }) 
         {/* Subtitle */}
         <p className="mt-6 text-lg sm:text-xl md:text-[22px] text-[#5f6368] font-normal leading-relaxed max-w-3xl mx-auto">
           Visa guidance and application support, made clearer. Keep everything – your approved
-          e-Visas, consular fee receipts, embassy appointment passes, and verified document checklists
+          e-Visas, consular fee receipts, embassy appointment passes, and document checklists
           – in one safe place, no matter where you travel.
         </p>
 
