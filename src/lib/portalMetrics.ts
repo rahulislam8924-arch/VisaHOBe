@@ -7,16 +7,6 @@ import { APPLICATION_STATUS, type ApplicationStatus } from './portalTypes';
 export const formatUsd = (value: number) =>
   value.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 
-export const firstNameOf = (name: string) => name.trim().split(/\s+/)[0] || 'there';
-
-/** "Alexander Morgan" -> "A. MORGAN" (how an e-Visa foil prints it) */
-export const holderLabel = (name: string) => {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  if (!parts.length) return 'APPLICANT';
-  if (parts.length === 1) return parts[0].toUpperCase();
-  return `${parts[0].charAt(0).toUpperCase()}. ${parts[parts.length - 1].toUpperCase()}`;
-};
-
 export interface UpcomingAppointment {
   applicationId: string;
   destination: string;

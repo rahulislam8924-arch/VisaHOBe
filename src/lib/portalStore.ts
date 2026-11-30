@@ -1,8 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import type { CardItem } from '../components/dashboard/AddCardModal';
 import type { TransactionData } from '../components/dashboard/TransactionReceiptModal';
 import { INITIAL_CARDS, INITIAL_TRANSACTIONS } from '../data/dashboardMockData';
-import { allocatePayments } from './portalAllocation';
 import {
   buildChecklist,
   emptyDocument,
@@ -924,18 +923,3 @@ export const usePortalState = () => {
   return { state, actions };
 };
 
-/* ------------------------------------------------------------------ */
-/* Derived helpers used across the portal                             */
-/* ------------------------------------------------------------------ */
-
-export const usePortalDerived = (state: PortalState) =>
-  useMemo(() => {
-    const unread = state.notifications.filter((n) => !n.read).length;
-    const allocation = allocatePayments(state.applications, state.transactions);
-    return {
-      unread,
-      totalEstimated: allocation.totalEstimated,
-      paid: allocation.settled,
-      outstanding: allocation.outstanding,
-    };
-  }, [state]);

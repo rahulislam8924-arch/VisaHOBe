@@ -35,6 +35,10 @@ export const DashboardTransactions: React.FC<DashboardTransactionsProps> = ({
   const totalPaid = settledTotal(transactions);
   const filteredTotal = settledTotal(filtered);
 
+  /** Accessible name for a row: merchant, amount and date in one phrase */
+  const rowLabel = (tx: TransactionData) =>
+    `View receipt for ${tx.merchant}, ${formatUsd(Math.abs(tx.amount))}, ${tx.date}`;
+
   /** Real statement export of whatever the filters currently show */
   const exportCsv = () => {
     if (!filtered.length) {
@@ -105,7 +109,9 @@ export const DashboardTransactions: React.FC<DashboardTransactionsProps> = ({
           </div>
           {searchQuery && (
             <button
+              type="button"
               onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
               className="absolute right-3 top-2.5 text-neutral-400 hover:text-black cursor-pointer"
             >
               <span className="material-icons text-base">close</span>
@@ -125,6 +131,7 @@ export const DashboardTransactions: React.FC<DashboardTransactionsProps> = ({
               key={type.id}
               type="button"
               onClick={() => setSelectedType(type.id)}
+              aria-pressed={selectedType === type.id}
               className={`px-4 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-colors cursor-pointer ${
                 selectedType === type.id
                   ? 'bg-[#c2e7ff] text-[#001d35] font-semibold'
@@ -157,8 +164,18 @@ export const DashboardTransactions: React.FC<DashboardTransactionsProps> = ({
           filtered.map((tx) => (
             <div
               key={tx.id}
+              role="button"
+              tabIndex={0}
+              data-transaction-row
+              aria-label={rowLabel(tx)}
               onClick={() => onSelectTransaction(tx)}
-              className="p-4 sm:p-5 hover:bg-neutral-50/80 transition-colors cursor-pointer flex items-center justify-between gap-4"
+              onKeyDown={(event) => {
+                if (event.key === 'Enter' || event.key === ' ' || event.key === 'Spacebar') {
+                  event.preventDefault();
+                  onSelectTransaction(tx);
+                }
+              }}
+              className="p-4 sm:p-5 hover:bg-neutral-50/80 focus:outline-none focus-visible:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0b57d0] transition-colors cursor-pointer flex items-center justify-between gap-4"
             >
               <div className="flex items-center gap-3.5 min-w-0">
                 <div className="w-11 h-11 rounded-full bg-blue-50 text-[#0b57d0] flex items-center justify-center font-bold shrink-0 border border-blue-100">

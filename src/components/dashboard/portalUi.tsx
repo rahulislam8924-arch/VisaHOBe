@@ -2,7 +2,7 @@ import React from 'react';
 import type { ApplicationStatus, DocumentStatus } from '../../lib/portalTypes';
 import { APPLICATION_STATUS } from '../../lib/portalTypes';
 
-export const STATUS_TONE: Record<ApplicationStatus, string> = {
+const STATUS_TONE: Record<ApplicationStatus, string> = {
   draft: 'bg-neutral-100 text-neutral-700 ring-neutral-200',
   info_required: 'bg-amber-50 text-amber-800 ring-amber-200',
   documents_required: 'bg-amber-50 text-amber-800 ring-amber-200',
@@ -35,7 +35,7 @@ export const StatusPill: React.FC<{ status: ApplicationStatus; className?: strin
   );
 };
 
-export const DOC_TONE: Record<DocumentStatus, string> = {
+const DOC_TONE: Record<DocumentStatus, string> = {
   missing: 'bg-amber-50 text-amber-800 ring-amber-200',
   uploaded: 'bg-sky-50 text-sky-800 ring-sky-200',
   under_review: 'bg-sky-50 text-sky-800 ring-sky-200',
@@ -44,7 +44,7 @@ export const DOC_TONE: Record<DocumentStatus, string> = {
   expired: 'bg-neutral-100 text-neutral-600 ring-neutral-200',
 };
 
-export const DOC_LABEL: Record<DocumentStatus, string> = {
+const DOC_LABEL: Record<DocumentStatus, string> = {
   missing: 'Missing',
   uploaded: 'Uploaded',
   under_review: 'Under review',

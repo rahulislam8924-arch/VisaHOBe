@@ -120,23 +120,6 @@ export const APPLICATION_STATUS: Record<ApplicationStatus, StatusMeta> = {
   cancelled: { label: 'Cancelled', bucket: 'cancelled', source: 'staff', hint: 'Cancelled by you' },
 };
 
-export const STATUS_ORDER: ApplicationStatus[] = [
-  'draft',
-  'info_required',
-  'documents_required',
-  'documents_under_review',
-  'application_prepared',
-  'internal_review',
-  'client_approval_required',
-  'client_approved',
-  'ready_for_submission',
-  'submitted',
-  'processing',
-  'decision_received',
-  'passport_ready',
-  'completed',
-];
-
 export const SOURCE_LABEL: Record<StatusSource, string> = {
   ai: 'AI-generated',
   staff: 'VisaHOBe staff (simulated)',

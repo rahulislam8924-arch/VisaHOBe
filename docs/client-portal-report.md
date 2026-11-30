@@ -23,13 +23,13 @@ not touched.
 | Client approval system | ✅ | Versioned approval record with timestamp + summary; correction requests |
 | My Applications | ✅ | 6 status filters, 8 record fields per application, 7 actions |
 | Document management | ✅ (metadata) | Upload validation, categories, dates, verification, rejection reason, expiry, history |
-| Payments | ✅ preview | Fee breakdown, invoices, receipts, refund review via support; gateway disabled |
+| Payments | ✅ preview | Fee breakdown, invoices, receipts, refund review via support; one pro-rata allocation rule for paid/outstanding; gateway disabled |
 | Application tracking | ✅ | 14 statuses with AI / staff / provider source labels |
 | My Profile | ✅ | Personal, passport, contact, address, verification, security, activity, preferences |
 | Notifications & communication architecture | ✅ | In-app delivery live; e-mail/SMS/WhatsApp prepared and disabled |
 | Appointments | ✅ preview | View, reschedule request, cancellation request (recorded only) |
 | Support | ✅ | Create request, threads, statuses, simulated acknowledgement, close |
-| Security | ✅ | Client-ID namespacing, masked passport data, activity log, session info, error boundary |
+| Security | ✅ | Client-ID namespacing, masked passport data, masked card data (network + last four), activity log, session info, error boundary |
 | Database structures | ✅ proposal | `db/portal-schema.sql` (tables, FKs, checks, RLS) |
 
 ## 2. Read-only guarantees enforced in code
@@ -38,6 +38,17 @@ not touched.
 - `actions.approvePreview()` writes a **local approval record**; `submissionStatus` stays
   `not_submitted` / `ready_for_staff_review`. Nothing is sent anywhere.
 - Payment buttons call `notify('Payment gateway is disabled in preview mode…')`.
+- Card entry is a preview form, not a payment integration. The number is checked with a
+  Luhn checksum and then **discarded**; only the card network and the last four digits are
+  kept in `localStorage`. The CVC and billing ZIP are never stored, no card data is sent
+  anywhere, and no charge is made. There is no encryption, tokenization or PCI scope in
+  this build — those belong to the production gateway described in section 5.
+- **One payment-allocation rule.** `src/lib/portalAllocation.ts` is the single source for
+  paid / outstanding figures. A declined attempt never counts as money paid; the settled
+  total is capped at the invoice total; that amount is spread across invoices in proportion
+  to each invoice's fee total, with leftover cents assigned by largest remainder so the
+  shares add up exactly. Dashboard, Payments and application detail all read from it, so an
+  invoice can never show two different paid amounts.
 - Document upload keeps **metadata only** (name, MIME, size) — no file body is uploaded.
 - Support/notification copy states that e-mail/SMS/WhatsApp are suppressed.
 - Every status chip carries its source: `AI-generated`, `VisaHOBe staff (simulated)` or
@@ -45,7 +56,7 @@ not touched.
 
 ## 3. Test results (automated)
 
-`npm run smoke:dom` — 65 checks, all passing in jsdom against the production bundle:
+`npm run smoke:dom` — 70 checks, all passing in jsdom against the production bundle:
 
 - portal loads, five sidebar items, no extra sidebar menus, log out present
 - dashboard greeting, derived totals, recent activity, demo flag
@@ -57,7 +68,8 @@ not touched.
 - cancellation request recorded
 - payments: invoices, invoice preview, disabled gateway, refund → support ticket
 - support: ticket created with simulated acknowledgement
-- payment history: CSV export, receipt download
+- payment history: CSV export, receipt download, **keyboard-only navigation** (rows are
+  focusable buttons with spoken names; Enter and Space open the receipt, mouse click still works)
 - profile: personal + passport + security sections, **profile change persisted**
 - notification preference persisted, clear demo records, reload demo records
 
@@ -104,9 +116,10 @@ src/lib/portalTypes.ts        status model, document model, fee + checklist conf
 src/lib/portalStore.ts        persisted client state + all actions (preview mode)
 src/lib/aiAgent.ts            deterministic visa agent (intake, answers, summary)
 src/lib/portalMetrics.ts      dashboard/derived metrics
+src/lib/portalAllocation.ts   single paid/outstanding allocation rule
 src/components/dashboard/     DashboardHome, DashboardAgent, DashboardApplications,
                               ApplicationDetail, DashboardPayments, DashboardSettings,
                               SupportPanel, NotificationsPanel, portalUi, error boundary
 db/portal-schema.sql          proposed Postgres/Supabase schema + RLS policies
-scripts/dom-smoke.mjs         portal regression suite (65 checks)
+scripts/dom-smoke.mjs         portal regression suite (70 checks)
 ```

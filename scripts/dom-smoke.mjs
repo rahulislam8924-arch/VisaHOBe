@@ -435,14 +435,56 @@ if (openHistory) {
   click(openHistory);
   await wait(250);
   check('payment history offers a CSV export', text(doc.body).includes('Export CSV'));
-  const firstTransaction = doc.querySelector('[class*="divide-y"] [class*="cursor-pointer"]');
+
+  // Keyboard accessibility: every payment row is a focusable button with a
+  // spoken name, and Enter / Space open its receipt without a mouse.
+  const transactionRows = () => [...doc.querySelectorAll('[data-transaction-row]')];
+  const pressKey = (el, key) =>
+    el.dispatchEvent(new window.KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+  const closeReceipt = async () => {
+    const doneBtn = [...doc.querySelectorAll('button')].find((el) => text(el) === 'Done');
+    if (doneBtn) click(doneBtn);
+    await wait(200);
+  };
+
+  const rows = transactionRows();
+  check(
+    'payment history rows are keyboard operable buttons',
+    rows.length > 0 &&
+      rows.every((row) => row.getAttribute('role') === 'button' && row.getAttribute('tabindex') === '0'),
+    `${rows.length} rows`
+  );
+  check(
+    'payment history rows expose an accessible name',
+    rows.length > 0 && rows.every((row) => (row.getAttribute('aria-label') || '').startsWith('View receipt for')),
+    rows[0]?.getAttribute('aria-label')
+  );
+
+  if (rows.length) {
+    rows[0].focus();
+    check('payment row can receive keyboard focus', doc.activeElement === rows[0]);
+    pressKey(rows[0], 'Enter');
+    await wait(250);
+    check('Enter opens the receipt from a payment row', text(doc.body).includes('Download receipt'));
+    await closeReceipt();
+
+    const rowsAfterEnter = transactionRows();
+    if (rowsAfterEnter[0]) {
+      rowsAfterEnter[0].focus();
+      pressKey(rowsAfterEnter[0], ' ');
+      await wait(250);
+      check('Space opens the receipt from a payment row', text(doc.body).includes('Download receipt'));
+      await closeReceipt();
+    }
+  }
+
+  // Mouse activation still works after the keyboard change
+  const firstTransaction = transactionRows()[0];
   if (firstTransaction) {
     click(firstTransaction);
     await wait(250);
     check('receipt downloads instead of alerting', text(doc.body).includes('Download receipt'));
-    const doneBtn = [...doc.querySelectorAll('button')].find((el) => text(el) === 'Done');
-    if (doneBtn) click(doneBtn);
-    await wait(150);
+    await closeReceipt();
   }
 }
 check('payment history is reachable from payments', Boolean(historyButton));

@@ -44,6 +44,8 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   const [isHelpMenuOpen, setIsHelpMenuOpen] = useState(false);
   const [isAppsMenuOpen, setIsAppsMenuOpen] = useState(false);
   const headerMenusRef = useRef<HTMLDivElement>(null);
+  // Derived from the signed-in applicant, never a fixed placeholder initial
+  const avatarInitial = profile.fullName.trim().charAt(0).toUpperCase();
 
   // Header dropdowns close on outside click / Escape like a real portal
   useEffect(() => {
@@ -278,7 +280,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               aria-haspopup="menu"
               aria-expanded={isProfileMenuOpen}
             >
-              A
+              {avatarInitial || <span className="material-icons text-base">person</span>}
             </button>
 
             {isProfileMenuOpen && (
@@ -288,7 +290,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
               >
                 <div className="flex flex-col items-center pb-3 border-b border-neutral-100">
                   <div className="w-16 h-16 rounded-full bg-[#1e8e3e] text-white font-bold text-2xl flex items-center justify-center mb-2 shadow-sm">
-                    {(profile.fullName.trim().charAt(0) || 'A').toUpperCase()}
+                    {avatarInitial || <span className="material-icons text-3xl">person</span>}
                   </div>
                   <p className="font-bold text-neutral-900 text-base">{profile.fullName}</p>
                   <p className="text-xs text-neutral-500">{profile.email}</p>
