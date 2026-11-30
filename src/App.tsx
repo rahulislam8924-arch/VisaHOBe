@@ -184,6 +184,11 @@ export function App() {
     handleNavigatePage('appointment');
   };
 
+  // Reset scroll position whenever the hash route changes so every page opens at the top
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [currentPage, isDashboardView]);
+
   // Browser history popstate handler
   useEffect(() => {
     const syncRouteFromLocation = () => {
