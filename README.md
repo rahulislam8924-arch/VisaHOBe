@@ -2,7 +2,7 @@
 
 Marketing site plus a demo client portal for VisaHOBe: visa service directory, 190-country
 visa guide database, work-visa information, articles, consultation booking, and a digital
-portal that holds visa/pass "cards" and consular fee transactions.
+portal that holds saved payment cards and consular fee transactions.
 
 Built with **React 19 + TypeScript + Vite 7 + Tailwind CSS 4**. The production build is emitted
 as a single self-contained `dist/index.html` (via `vite-plugin-singlefile`) plus static assets
@@ -49,7 +49,8 @@ The site uses hash-based routing, so it can be hosted as static files without re
 index.html                 App shell, fonts, meta
 src/App.tsx                Routing (hash + history), page orchestration, modals
 src/components/            Marketing sections, header/footer, QR widget, dialogs
-src/components/dashboard/  Client portal (layout, home, passes, payments, receipts, settings)
+src/components/dashboard/  Client portal (layout, home, agent, applications, payments,
+                           transactions, settings, support)
 src/pages/                 Standalone pages
 src/data/                  Country database, services, articles, FAQ, mock portal data
 src/types/                 Shared TypeScript types
@@ -65,8 +66,9 @@ Because all routing is hash-based, no SPA rewrites are required.
 
 ## Notes
 
-- The portal is a front-end demo: cards, passes and transactions are local mock data
-  (`src/data/dashboardMockData.ts`) and nothing is sent to a backend.
+- The portal is a front-end demo: cards and transactions are local mock data
+  (`src/data/dashboardMockData.ts`); everything else is stored under the `visahobe.portal.v2`
+  key in `localStorage`, and nothing is sent to a backend.
 - Country guide counts in the UI are derived from `src/data/allCountriesData.ts`, so adding a
   country automatically updates every counter.
 - Lottie illustrations load from Google's marketing CDN; when the network blocks them the

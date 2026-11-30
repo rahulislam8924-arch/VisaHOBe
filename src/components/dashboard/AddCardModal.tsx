@@ -180,9 +180,9 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
           <div>
             <h3 className="text-xl font-bold text-neutral-900">Add a consular payment method</h3>
             <p className="text-xs text-neutral-500">
-              Preview only — the number is validated, then discarded. Only the network and last
-              four digits are kept on this device; no card data is sent anywhere and no charge is
-              made.
+              Preview only — the number is validated, then discarded. Only the masked number,
+              network, expiry and name are kept on this device; no card data is sent anywhere and
+              no charge is made.
             </p>
           </div>
         </div>

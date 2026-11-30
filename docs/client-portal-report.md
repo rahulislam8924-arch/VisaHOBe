@@ -29,7 +29,7 @@ not touched.
 | Notifications & communication architecture | ✅ | In-app delivery live; e-mail/SMS/WhatsApp prepared and disabled |
 | Appointments | ✅ preview | View, reschedule request, cancellation request (recorded only) |
 | Support | ✅ | Create request, threads, statuses, simulated acknowledgement, close |
-| Security | ✅ | Client-ID namespacing, masked passport data, masked card data (network + last four), activity log, session info, error boundary |
+| Security | ✅ | Client-ID namespacing, masked passport data, masked card data (last four, network, expiry), activity log, session info, error boundary |
 | Database structures | ✅ proposal | `db/portal-schema.sql` (tables, FKs, checks, RLS) |
 
 ## 2. Read-only guarantees enforced in code
@@ -39,16 +39,19 @@ not touched.
   `not_submitted` / `ready_for_staff_review`. Nothing is sent anywhere.
 - Payment buttons call `notify('Payment gateway is disabled in preview mode…')`.
 - Card entry is a preview form, not a payment integration. The number is checked with a
-  Luhn checksum and then **discarded**; only the card network and the last four digits are
-  kept in `localStorage`. The CVC and billing ZIP are never stored, no card data is sent
-  anywhere, and no charge is made. There is no encryption, tokenization or PCI scope in
-  this build — those belong to the production gateway described in section 5.
+  Luhn checksum and then **discarded**; only the masked number (`•••• 1234`), the network,
+  the expiry date, the cardholder name and an optional nickname are kept in `localStorage`.
+  The full number, CVC and billing ZIP are never stored, no card data is sent anywhere, and
+  no charge is made. There is no encryption, tokenization or PCI scope in this build — those
+  belong to the production gateway described in section 5.
 - **One payment-allocation rule.** `src/lib/portalAllocation.ts` is the single source for
   paid / outstanding figures. A declined attempt never counts as money paid; the settled
   total is capped at the invoice total; that amount is spread across invoices in proportion
   to each invoice's fee total, with leftover cents assigned by largest remainder so the
   shares add up exactly. Dashboard, Payments and application detail all read from it, so an
-  invoice can never show two different paid amounts.
+  invoice can never show two different paid amounts. This spread is the preview stand-in for
+  an explicit per-invoice allocation: the proposal schema in `db/portal-schema.sql` ties each
+  payment to an invoice (`payments.invoice_id`), which removes the need for pro-rata.
 - Document upload keeps **metadata only** (name, MIME, size) — no file body is uploaded.
 - Support/notification copy states that e-mail/SMS/WhatsApp are suppressed.
 - Every status chip carries its source: `AI-generated`, `VisaHOBe staff (simulated)` or
@@ -73,7 +76,8 @@ not touched.
 - profile: personal + passport + security sections, **profile change persisted**
 - notification preference persisted, clear demo records, reload demo records
 
-Also green: `npx tsc --noEmit`, `npm run build`, `npm run smoke` (12 public pages).
+Also green: `npx tsc --noEmit`, `npm run build`, `npm run smoke` (12 server-rendered views:
+11 public pages + the portal).
 
 ## 4. Incomplete / deliberately stubbed
 
