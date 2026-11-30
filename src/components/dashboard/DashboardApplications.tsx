@@ -10,6 +10,7 @@ import {
   type VisaApplication,
 } from '../../lib/portalTypes';
 import { applicationProgress } from '../../lib/portalMetrics';
+import { allocationFor, allocatePayments } from '../../lib/portalAllocation';
 import { ApplicationDetail, type TabId } from './ApplicationDetail';
 import { EmptyState, StatusPill, downloadTextFile, ghostButton, secondaryButton } from './portalUi';
 import { useToast } from './PortalToast';
@@ -65,9 +66,10 @@ export const DashboardApplications: React.FC<DashboardApplicationsProps> = ({
     if (openApplicationId) setDetailTab(openApplicationTab);
   }, [openApplicationId, openApplicationTab]);
 
-  const paidTotal = state.transactions
-    .filter((tx) => tx.status !== 'Declined')
-    .reduce((sum, tx) => sum + Math.abs(tx.amount), 0);
+  const allocation = useMemo(
+    () => allocatePayments(state.applications, state.transactions),
+    [state.applications, state.transactions]
+  );
 
   const counts = useMemo(() => {
     const base: Record<string, number> = { all: state.applications.length };
@@ -312,7 +314,7 @@ export const DashboardApplications: React.FC<DashboardApplicationsProps> = ({
         open={Boolean(selected)}
         application={selected}
         actions={actions}
-        paidTotal={paidTotal}
+        paidAmount={selected ? allocationFor(allocation, selected.id).paid : 0}
         initialTab={detailTab}
         onClose={() => onOpenApplication(null)}
         onOpenSupport={(id) => onOpenSupport(id)}

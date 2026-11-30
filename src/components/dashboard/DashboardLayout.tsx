@@ -42,6 +42,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const [isHelpMenuOpen, setIsHelpMenuOpen] = useState(false);
+  const [isAppsMenuOpen, setIsAppsMenuOpen] = useState(false);
   const headerMenusRef = useRef<HTMLDivElement>(null);
 
   // Header dropdowns close on outside click / Escape like a real portal
@@ -49,6 +50,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
     const closeMenus = () => {
       setIsProfileMenuOpen(false);
       setIsHelpMenuOpen(false);
+      setIsAppsMenuOpen(false);
     };
     const handlePointerDown = (event: MouseEvent) => {
       if (headerMenusRef.current && !headerMenusRef.current.contains(event.target as Node)) {
@@ -101,7 +103,7 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           <div className="glass-thin flex flex-1 items-center gap-2 truncate rounded-full px-3.5 py-1">
             <span className="material-icons text-neutral-600 text-sm">lock</span>
             <span className="font-mono text-[11px] sm:text-xs text-[#1f1f1f] truncate">
-              https://visahobe.com{currentPath}?utm_medium=settings&utm_campaign=paymentmethods&utm_source=chrome
+              https://visahobe.com{currentPath}
             </span>
           </div>
         </div>
@@ -168,9 +170,15 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
           <div className="relative">
             <button
               type="button"
-              onClick={() => setIsHelpMenuOpen(!isHelpMenuOpen)}
+              onClick={() => {
+                setIsProfileMenuOpen(false);
+                setIsAppsMenuOpen(false);
+                setIsHelpMenuOpen((open) => !open);
+              }}
               className="p-2.5 text-[#444746] hover:text-[#1f1f1f] hover:bg-[#001d35]/5 rounded-full transition-colors cursor-pointer"
               title="Help and consular support"
+              aria-haspopup="menu"
+              aria-expanded={isHelpMenuOpen}
             >
               <span className="material-icons text-xl">help_outline</span>
             </button>
@@ -199,30 +207,76 @@ export const DashboardLayout: React.FC<DashboardLayoutProps> = ({
             )}
           </div>
 
-          {/* Consular tools 9-dots button */}
+          {/* VisaHOBe services launcher (9 dots) — its own menu, separate from Help */}
           <div className="relative">
             <button
               type="button"
               onClick={() => {
                 setIsProfileMenuOpen(false);
-                setIsHelpMenuOpen((open) => !open);
+                setIsHelpMenuOpen(false);
+                setIsAppsMenuOpen((open) => !open);
               }}
               className="p-2.5 text-[#444746] hover:text-[#1f1f1f] hover:bg-[#001d35]/5 rounded-full transition-colors cursor-pointer"
               title="VisaHOBe services"
               aria-label="VisaHOBe services"
-              aria-expanded={isHelpMenuOpen}
+              aria-haspopup="menu"
+              aria-expanded={isAppsMenuOpen}
             >
               <span className="material-icons text-xl">apps</span>
             </button>
+
+            {isAppsMenuOpen && (
+              <div
+                role="menu"
+                aria-label="VisaHOBe services"
+                className="glass-panel absolute right-0 z-50 mt-2 w-64 rounded-2xl p-2 text-left"
+              >
+                <div className="grid grid-cols-2 gap-1">
+                  {navItems.map((item) => (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setIsAppsMenuOpen(false);
+                        onSelectTab(item.id);
+                      }}
+                      className="flex flex-col items-center gap-1.5 rounded-xl px-2 py-3 text-[11px] font-medium text-[#444746] transition-colors hover:bg-neutral-50 cursor-pointer"
+                    >
+                      <span className="material-icons text-xl text-[#0b57d0]">{item.icon}</span>
+                      <span className="text-center">{item.label}</span>
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setIsAppsMenuOpen(false);
+                      onOpenSupport();
+                    }}
+                    className="flex flex-col items-center gap-1.5 rounded-xl px-2 py-3 text-[11px] font-medium text-[#444746] transition-colors hover:bg-neutral-50 cursor-pointer"
+                  >
+                    <span className="material-icons text-xl text-[#0b57d0]">support_agent</span>
+                    <span className="text-center">Support</span>
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Green User Profile Avatar */}
           <div className="relative">
             <button
               type="button"
-              onClick={() => setIsProfileMenuOpen(!isProfileMenuOpen)}
+              onClick={() => {
+                setIsHelpMenuOpen(false);
+                setIsAppsMenuOpen(false);
+                setIsProfileMenuOpen((open) => !open);
+              }}
               className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-[#1e8e3e] text-white font-medium text-sm flex items-center justify-center hover:opacity-90 transition-opacity cursor-pointer shadow-xs ml-1"
               title={`Applicant account: ${profile.fullName} (${profile.email})`}
+              aria-haspopup="menu"
+              aria-expanded={isProfileMenuOpen}
             >
               A
             </button>

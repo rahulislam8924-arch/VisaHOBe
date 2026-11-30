@@ -32,7 +32,8 @@ interface ApplicationDetailProps {
   open: boolean;
   application: VisaApplication | null;
   actions: PortalActions;
-  paidTotal: number;
+  /** This invoice's share of the settled payments (see lib/portalAllocation). */
+  paidAmount: number;
   onClose: () => void;
   onOpenSupport: (applicationId: string) => void;
   initialTab?: TabId;
@@ -186,7 +187,7 @@ export const ApplicationDetail: React.FC<ApplicationDetailProps> = ({
   open,
   application,
   actions,
-  paidTotal,
+  paidAmount,
   onClose,
   onOpenSupport,
   initialTab = 'overview',
@@ -210,7 +211,7 @@ export const ApplicationDetail: React.FC<ApplicationDetailProps> = ({
   const app = application;
   const fees = app.fees;
   const total = totalFees(fees);
-  const paid = Math.min(total, paidTotal);
+  const paid = Math.min(total, paidAmount);
   const outstanding = Math.max(0, total - paid);
   const progress = applicationProgress(app.status, app.documents);
   const verifiedCount = app.documents.filter((doc) => doc.status === 'verified').length;

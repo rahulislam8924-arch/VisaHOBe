@@ -54,7 +54,9 @@ export function App() {
     const params = new URLSearchParams(window.location.search);
     const hash = window.location.hash.replace('#', '');
 
-    if (params.get('view') === 'dashboard' || hash === 'dashboard' || params.get('utm_source') === 'chrome') {
+    // Only the explicit portal entry opens the portal — an unrelated campaign
+    // parameter (e.g. utm_source) must never unlock it.
+    if (params.get('view') === 'dashboard' || hash === 'dashboard') {
       setIsDashboardView(true);
     } else if (hash && (ROUTABLE_PAGES as string[]).includes(hash)) {
       setCurrentPage(hash as AppPage);

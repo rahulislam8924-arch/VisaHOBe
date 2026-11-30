@@ -484,6 +484,3 @@ export const formatDateTime = (iso?: string) => {
 
 export const missingDocuments = (app: VisaApplication) =>
   app.documents.filter((doc) => doc.required && (doc.status === 'missing' || doc.status === 'rejected'));
-
-export const feesPaid = (app: VisaApplication, paidTotal: number) =>
-  Math.min(paidTotal, totalFees(app.fees));

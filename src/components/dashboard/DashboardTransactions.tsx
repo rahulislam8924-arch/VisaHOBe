@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { TransactionData } from './TransactionReceiptModal';
 import { useToast } from './PortalToast';
 import { formatUsd } from '../../lib/portalMetrics';
+import { settledTotal } from '../../lib/portalAllocation';
 
 interface DashboardTransactionsProps {
   transactions: TransactionData[];
@@ -31,12 +32,8 @@ export const DashboardTransactions: React.FC<DashboardTransactionsProps> = ({
     return matchesSearch && matchesType;
   });
 
-  const totalPaid = transactions
-    .filter((tx) => tx.status !== 'Declined')
-    .reduce((sum, tx) => sum + Math.abs(tx.amount), 0);
-  const filteredTotal = filtered
-    .filter((tx) => tx.status !== 'Declined')
-    .reduce((sum, tx) => sum + Math.abs(tx.amount), 0);
+  const totalPaid = settledTotal(transactions);
+  const filteredTotal = settledTotal(filtered);
 
   /** Real statement export of whatever the filters currently show */
   const exportCsv = () => {

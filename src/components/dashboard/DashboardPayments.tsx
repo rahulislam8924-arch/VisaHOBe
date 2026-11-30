@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import type { PortalActions, PortalState } from '../../lib/portalStore';
 import { formatMoney, totalFees, type VisaApplication } from '../../lib/portalTypes';
 import { formatUsd } from '../../lib/portalMetrics';
+import { allocationFor, allocatePayments } from '../../lib/portalAllocation';
 import { useToast } from './PortalToast';
 import {
   EmptyState,
@@ -40,21 +41,18 @@ export const DashboardPayments: React.FC<DashboardPaymentsProps> = ({
         government: acc.government + app.fees.government,
         embassy: acc.embassy + app.fees.embassy,
         additional: acc.additional + app.fees.additional,
-        total: acc.total + totalFees(app.fees),
       }),
-      { agency: 0, government: 0, embassy: 0, additional: 0, total: 0 }
+      { agency: 0, government: 0, embassy: 0, additional: 0 }
     );
-    const paid = state.transactions
-      .filter((tx) => tx.status !== 'Declined')
-      .reduce((value, tx) => value + Math.abs(tx.amount), 0);
-    return { ...sum, paid, outstanding: Math.max(0, sum.total - paid) };
+    const allocation = allocatePayments(state.applications, state.transactions);
+    return {
+      ...sum,
+      total: allocation.totalEstimated,
+      paid: allocation.settled,
+      outstanding: allocation.outstanding,
+      allocation,
+    };
   }, [state.applications, state.transactions]);
-
-  const applicationPaid = (app: VisaApplication) => {
-    const share =
-      totals.total === 0 ? 0 : (totalFees(app.fees) / totals.total) * totals.paid;
-    return Math.min(totalFees(app.fees), Math.round(share * 100) / 100);
-  };
 
   return (
     <div className="max-w-5xl space-y-5 animate-in fade-in text-left duration-300">
@@ -122,8 +120,7 @@ export const DashboardPayments: React.FC<DashboardPaymentsProps> = ({
         ) : (
           <div className="divide-y divide-neutral-100">
             {state.applications.map((app) => {
-              const total = totalFees(app.fees);
-              const paid = applicationPaid(app);
+              const { total, paid, outstanding } = allocationFor(totals.allocation, app.id);
               return (
                 <div
                   key={app.id}
@@ -140,7 +137,7 @@ export const DashboardPayments: React.FC<DashboardPaymentsProps> = ({
                       {formatMoney(app.fees.additional)}
                     </p>
                     <p className="text-[10.5px] text-[#5f6368]">
-                      Paid {formatMoney(paid)} · outstanding {formatMoney(Math.max(0, total - paid))}
+                      Paid {formatMoney(paid)} · outstanding {formatMoney(outstanding)}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">

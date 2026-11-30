@@ -2,13 +2,13 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { CardItem } from '../components/dashboard/AddCardModal';
 import type { TransactionData } from '../components/dashboard/TransactionReceiptModal';
 import { INITIAL_CARDS, INITIAL_TRANSACTIONS } from '../data/dashboardMockData';
+import { allocatePayments } from './portalAllocation';
 import {
   buildChecklist,
   emptyDocument,
   estimateFees,
   newId,
   nowIso,
-  totalFees,
   type ApplicantInfo,
   type ApplicationStatus,
   type PortalNotification,
@@ -911,11 +911,13 @@ export const usePortalState = () => {
 
     clearPortalRecords: () => setState(emptyState()),
 
+    // Dismisses the demo banner only. The synthetic records stay in the
+    // portal (and keep their "demo" badge) so nothing the client can see is
+    // deleted by a button labelled "Keep as demo".
     dismissDemoRecords: () =>
       update((prev) => ({
         ...prev,
         recordsSource: 'client',
-        applications: prev.applications.filter((app) => !app.demo),
       })),
   };
 
@@ -929,10 +931,11 @@ export const usePortalState = () => {
 export const usePortalDerived = (state: PortalState) =>
   useMemo(() => {
     const unread = state.notifications.filter((n) => !n.read).length;
-    const totalEstimated = state.applications.reduce((sum, app) => sum + totalFees(app.fees), 0);
-    const paid = state.transactions
-      .filter((tx) => tx.status !== 'Declined')
-      .reduce((sum, tx) => sum + Math.abs(tx.amount), 0);
-    const outstanding = Math.max(0, totalEstimated - paid);
-    return { unread, totalEstimated, paid, outstanding };
+    const allocation = allocatePayments(state.applications, state.transactions);
+    return {
+      unread,
+      totalEstimated: allocation.totalEstimated,
+      paid: allocation.settled,
+      outstanding: allocation.outstanding,
+    };
   }, [state]);

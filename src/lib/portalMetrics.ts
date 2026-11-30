@@ -1,5 +1,6 @@
 import type { PortalState } from './portalStore';
-import { APPLICATION_STATUS, totalFees, type ApplicationStatus } from './portalTypes';
+import { allocatePayments, isSettledTransaction } from './portalAllocation';
+import { APPLICATION_STATUS, type ApplicationStatus } from './portalTypes';
 
 /** Every dashboard figure is derived from the signed-in client's own records. */
 
@@ -55,14 +56,12 @@ export const getPortalMetrics = (
   );
 
   let missingDocuments = 0;
-  let totalEstimated = 0;
   let pendingApprovals = 0;
   const appointments: UpcomingAppointment[] = [];
 
   state.applications.forEach((app) => {
     counts[app.status] += 1;
     missingDocuments += app.documents.filter(isMissingDoc).length;
-    totalEstimated += totalFees(app.fees);
     if (app.status === 'client_approval_required') pendingApprovals += 1;
     if (app.appointment && app.appointment.status === 'scheduled') {
       appointments.push({
@@ -83,8 +82,7 @@ export const getPortalMetrics = (
       0
     );
 
-  const paidTransactions = state.transactions.filter((tx) => tx.status !== 'Declined');
-  const paid = paidTransactions.reduce((sum, tx) => sum + Math.abs(tx.amount), 0);
+  const allocation = allocatePayments(state.applications, state.transactions);
 
   return {
     totalApplications: state.applications.length,
@@ -96,10 +94,10 @@ export const getPortalMetrics = (
     missingDocuments,
     pendingApprovals,
     upcomingAppointments: appointments.sort((a, b) => a.date.localeCompare(b.date)),
-    totalEstimated,
-    paid,
-    outstanding: Math.max(0, totalEstimated - paid),
-    receipts: paidTransactions.length,
+    totalEstimated: allocation.totalEstimated,
+    paid: allocation.settled,
+    outstanding: allocation.outstanding,
+    receipts: state.transactions.filter(isSettledTransaction).length,
     savedCards: state.cards.length,
     unreadNotifications: state.notifications.filter((n) => !n.read).length,
   };

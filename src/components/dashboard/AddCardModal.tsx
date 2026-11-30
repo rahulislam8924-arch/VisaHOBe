@@ -14,7 +14,7 @@ export interface CardItem {
   bgGradient: string;
 }
 
-/** Luhn checksum — the same validation a real acquirer runs before tokenizing */
+/** Luhn checksum — validates the digits before the card number is discarded */
 const passesLuhnCheck = (digits: string) => {
   let sum = 0;
   let double = false;
@@ -180,7 +180,9 @@ export const AddCardModal: React.FC<AddCardModalProps> = ({
           <div>
             <h3 className="text-xl font-bold text-neutral-900">Add a consular payment method</h3>
             <p className="text-xs text-neutral-500">
-              Card info is encrypted and tokenized for official consular fee processing.
+              Preview only — the number is validated, then discarded. Only the network and last
+              four digits are kept on this device; no card data is sent anywhere and no charge is
+              made.
             </p>
           </div>
         </div>
